@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>เข้าสู่ระบบ - Lost &amp; Found Portal</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Prompt:wght@400;500;600;700;800&family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body class="mobile-app-body">
+
+  <div class="app-viewport-wrapper" id="viewportWrapper">
+
+    <!-- แถบเครื่องมือช่วยพรีวิวสำหรับจอคอมพิวเตอร์ -->
+    <div class="device-toolbar-desktop">
+      <div class="tool-badge">LOST &amp; FOUND • SIGN IN</div>
+      <div class="tool-actions">
+        <button type="button" class="device-toolbar-btn toggle-status-bar-btn" title="ซ่อน/แสดง แถบสถานะโทรศัพท์ด้านบน">
+          ✕ ซ่อนแถบสถานะ
+        </button>
+        <button type="button" class="device-toolbar-btn" id="toggleWideModeBtn" title="สลับขนาดจอพรีวิว">
+          📱 / 💻 สลับมุมมอง
+        </button>
+        <button type="button" class="device-toolbar-btn" id="resetMockDataBtn" title="คืนค่าข้อมูลจำลอง">
+          คืนค่าข้อมูล
+        </button>
+      </div>
+    </div>
+
+    <!-- กล่องจำลองตัวเครื่องสมาร์ตโฟน -->
+    <div class="app-device-container">
+
+      <!-- แถบสถานะโทรศัพท์ด้านบนสุด (Live Real-time Status Bar) -->
+      <div class="mobile-status-bar" id="mobileStatusBar" title="คลิกเพื่อซ่อนแถบสถานะ">
+        <div class="status-bar-time" id="liveClock">--:--</div>
+        <div class="status-bar-icons">
+          <svg viewBox="0 0 24 24" width="16" height="14" fill="currentColor">
+            <path d="M2 18h2v-3H2v3zm4 0h2v-6H6v6zm4 0h2v-9h-2v9zm4 0h2V5h-2v13zm4 0h2V2h-2v16z"/>
+          </svg>
+          <svg viewBox="0 0 24 24" width="16" height="14" fill="currentColor">
+            <path d="M12 4C7.31 4 3.07 5.9 0 8.98L12 21 24 8.98C20.93 5.9 16.69 4 12 4zm0 3.5c3.55 0 6.78 1.41 9.17 3.7L12 18.3 2.83 11.2C5.22 8.91 8.45 7.5 12 7.5z"/>
+          </svg>
+          <div style="display:flex; align-items:center; gap:3px;">
+            <span class="status-bar-battery-level" style="font-size:0.7rem; font-weight:700;">100%</span>
+            <svg viewBox="0 0 24 24" width="20" height="14" fill="currentColor">
+              <path d="M17 6H4c-1.1 0-2 .9-2 2v8c0 1.1.9 2 2 2h13c1.1 0 2-.9 2-2v-1h1c.55 0 1-.45 1-1v-4c0-.55-.45-1-1-1h-1V8c0-1.1-.9-2-2-2zm0 10H4V8h13v8z"/>
+              <rect class="status-bar-battery-fill" x="5.5" y="9.5" width="9.5" height="5" rx="1"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- แถบเมนูด้านบนสีน้ำเงิน (Royal Blue App Header) -->
+      <header class="app-header-royal">
+        <div class="app-header-inner">
+          <a href="index.html" class="app-brand-group">
+            <div class="shield-logo-wrap">
+              <svg viewBox="0 0 44 48" width="38" height="42" fill="none">
+                <path d="M22 2L6 8v14c0 11.5 7 21 16 24 9-3 16-12.5 16-24V8L22 2z" fill="#0060E6" stroke="#ffffff" stroke-width="3.5" stroke-linejoin="round"/>
+                <circle cx="20" cy="19" r="6.5" stroke="#ffffff" stroke-width="3" fill="none"/>
+                <path d="M25 24l5.5 5.5" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div class="brand-text-block">
+              <span class="brand-title-en">Lost &amp; Found</span>
+              <span class="brand-subtitle-th">แจ้งของหายและพบของ</span>
+            </div>
+          </a>
+
+          <!-- ปุ่มย้อนกลับหน้าแรก -->
+          <a href="index.html" class="btn-header-back" aria-label="กลับหน้าหลัก">
+            <svg viewBox="0 0 20 20" width="16" height="16" fill="currentColor">
+              <path fill-rule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clip-rule="evenodd"/>
+            </svg>
+            หน้าหลัก
+          </a>
+        </div>
+
+        <div class="header-wave-divider">
+          <svg viewBox="0 0 375 28" fill="none" preserveAspectRatio="none">
+            <path d="M0,0 L375,0 L375,12 C285,28 120,4 0,24 Z" fill="#0060E6"/>
+          </svg>
+        </div>
+      </header>
+
+      <!-- ส่วนหัวตกแต่งแบบมินิมอลโมเดิร์น -->
+      <section style="background: linear-gradient(180deg, #dbeafe 0%, #eff6ff 100%); padding: 14px 16px 28px; text-align: center;">
+        <div style="width: 58px; height: 58px; border-radius: 18px; background: #ffffff; color: #0060E6; box-shadow: 0 6px 18px rgba(0, 96, 230, 0.18); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 6px;">
+          <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <circle cx="12" cy="11" r="3"></circle>
+          </svg>
+        </div>
+        <div style="font-family: var(--font-th-head); font-weight: 800; font-size: 1.25rem; color: #0f172a;">
+          เข้าสู่ระบบสารสนเทศ
+        </div>
+        <div style="font-size: 0.85rem; color: #64748b; margin-top: 2px;">
+          ระบบยืนยันตัวตนสำหรับค้นหาและติดตามของหาย
+        </div>
+      </section>
+
+      <!-- เนื้อหาฟอร์มเข้าสู่ระบบ (Scrollable Main) -->
+      <main class="app-main-content" style="padding-top: 0;">
+
+        <div class="welcome-card-floating" style="margin-top: -18px;">
+          
+          <!-- ตัวสลับบทบาทผู้ใช้แบบ Segmented Control -->
+          <div class="login-tabs" style="margin-bottom: 1.25rem;">
+            <button type="button" class="login-tab-btn active" id="tabStudent" data-role="student">
+              นักศึกษา / บุคลากร
+            </button>
+            <button type="button" class="login-tab-btn" id="tabAdmin" data-role="admin">
+              เจ้าหน้าที่ / แอดมิน
+            </button>
+          </div>
+
+          <form id="loginForm" novalidate>
+            <!-- ช่องชื่อผู้ใช้ / รหัสนักศึกษา -->
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <label class="form-label" for="loginUsername" id="usernameLabel" style="font-size: 0.875rem; font-weight: 700; color: #334155; margin-bottom: 0.35rem; display: block;">
+                รหัสนักศึกษา หรือ อีเมลสถานศึกษา
+              </label>
+              <div style="position: relative;">
+                <input type="text" id="loginUsername" name="username" class="form-control" placeholder="เช่น 66010001 หรือ student@univ.ac.th" required style="padding-left: 2.5rem; border-radius: 12px; height: 46px;">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="#94a3b8" style="position: absolute; left: 12px; top: 14px;">
+                  <path fill-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- ช่องรหัสผ่าน -->
+            <div class="form-group" style="margin-bottom: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+                <label class="form-label" for="loginPassword" style="font-size: 0.875rem; font-weight: 700; color: #334155; margin-bottom: 0;">
+                  รหัสผ่าน (Password)
+                </label>
+                <button type="button" id="togglePasswordBtn" style="background: none; border: none; color: #0060E6; font-size: 0.8rem; font-weight: 700; cursor: pointer; padding: 0;">
+                  แสดง
+                </button>
+              </div>
+              <div style="position: relative;">
+                <input type="password" id="loginPassword" name="password" class="form-control" placeholder="กรอกรหัสผ่านของคุณ" required style="padding-left: 2.5rem; border-radius: 12px; height: 46px;">
+                <svg viewBox="0 0 20 20" width="18" height="18" fill="#94a3b8" style="position: absolute; left: 12px; top: 14px;">
+                  <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
+                </svg>
+              </div>
+            </div>
+
+            <!-- ตัวเลือกจำรหัสผ่าน -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem; font-size: 0.85rem;">
+              <label style="display: flex; align-items: center; gap: 0.45rem; cursor: pointer; color: #475569;">
+                <input type="checkbox" name="remember" checked style="accent-color: #0060E6; width: 16px; height: 16px;">
+                จำการเข้าสู่ระบบในอุปกรณ์นี้
+              </label>
+            </div>
+
+            <!-- ปุ่มเข้าสู่ระบบสีน้ำเงินหลัก -->
+            <button type="submit" class="action-tile-btn tile-lost" id="loginSubmitBtn" style="width: 100%; border: none; font-size: 1.05rem; padding: 14px; margin-bottom: 0.75rem;">
+              เข้าสู่ระบบ (Sign In)
+            </button>
+
+            <!-- ปุ่มเข้าใช้งานแบบผู้มาเยือน -->
+            <a href="index.html" style="display: block; width: 100%; text-align: center; background: #f1f5f9; color: #334155; font-family: var(--font-th-head); font-weight: 700; font-size: 0.9rem; padding: 12px; border-radius: 14px; border: 1px solid #e2e8f0; text-decoration: none; transition: background-color 0.15s;">
+              เข้าใช้งานแบบผู้มาเยือน (Guest Access)
+            </a>
+          </form>
+
+          <div style="margin-top: 1.25rem; padding-top: 0.85rem; border-top: 1px solid #f1f5f9; text-align: center; font-size: 0.775rem; color: #94a3b8;">
+            Campus Identity &amp; Access Management System
+          </div>
+        </div>
+
+      </main>
+
+      <!-- แถบเมนูด้านล่าง 3 แท็บ -->
+      <nav class="app-bottom-nav" aria-label="เมนูหลักสำหรับอุปกรณ์พกพา">
+        <a href="index.html" class="bottom-nav-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+          </svg>
+          <span>หน้าแรก</span>
+        </a>
+
+        <a href="search.html" class="bottom-nav-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>ค้นหา</span>
+        </a>
+
+        <a href="my-items.html" class="bottom-nav-item">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>รายการของฉัน</span>
+        </a>
+      </nav>
+
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/mock-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/app.js"></script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const toggleWideBtn = document.getElementById('toggleWideModeBtn');
+      const viewportWrapper = document.getElementById('viewportWrapper');
+      if (toggleWideBtn && viewportWrapper) {
+        toggleWideBtn.addEventListener('click', () => {
+          viewportWrapper.classList.toggle('wide-mode');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

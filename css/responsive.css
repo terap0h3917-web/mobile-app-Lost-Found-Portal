@@ -1,0 +1,131 @@
+/**
+ * responsive.css
+ * Enterprise Responsive Layout (Seamless Desktop & Mobile Native)
+ */
+
+/* ==========================================================================
+   1. หน้าจอมือถือ (Mobile Screens < 768px)
+   ========================================================================== */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: var(--bottom-bar-height);
+  }
+
+  .nav-links-desktop {
+    display: none !important;
+  }
+
+  .btn-nav-login {
+    display: none;
+  }
+
+  .hero-heading {
+    font-size: 1.65rem;
+  }
+
+  .hero-sub-text {
+    font-size: 0.9rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-search-wrapper {
+    flex-direction: column;
+    padding: 0.65rem;
+    border-radius: var(--radius-lg);
+    gap: 0.5rem;
+  }
+
+  .hero-search-input {
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+  }
+
+  .hero-search-btn {
+    width: 100%;
+    justify-content: center;
+    padding: 0.65rem;
+  }
+
+  .hero-quick-stats {
+    gap: 1rem;
+    margin-top: 1.15rem;
+  }
+
+  .action-cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .items-grid-pro {
+    grid-template-columns: 1fr;
+  }
+
+  .matching-banner-pro {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-matching-check {
+    width: 100%;
+    text-align: center;
+  }
+
+  .site-footer-pro {
+    margin-bottom: var(--bottom-bar-height);
+  }
+}
+
+/* ==========================================================================
+   2. แท็บเล็ตและคอมพิวเตอร์ (Tablet & Desktop >= 768px)
+   ========================================================================== */
+@media (min-width: 768px) {
+  .btn-mobile-menu {
+    display: none !important;
+  }
+
+  .nav-links-desktop {
+    display: flex !important;
+  }
+
+  .bottom-nav-mobile {
+    display: none !important;
+  }
+
+  .action-cards-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .items-grid-pro {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem;
+  }
+
+  .footer-top {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* ==========================================================================
+   3. หน้าจอขนาดใหญ่ (Large Desktop >= 1024px)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .hero-executive-section {
+    padding: 4rem 1.25rem 4.5rem;
+  }
+
+  .hero-heading {
+    font-size: 2.65rem;
+  }
+
+  .items-grid-pro {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

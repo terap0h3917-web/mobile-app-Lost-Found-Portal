@@ -1,0 +1,31 @@
+# OS generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor / IDE directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Environment variables
+.env
+.env.*
+
+# Logs and temporary files
+*.log
+*.tmp
+*.temp
+*.bak
+
+# Archive / submission packages
+*.zip
+*.rar
+*.7z
+*.tar.gz
+
+# Dependencies (if added in the future)
+vendor/
+node_modules/
